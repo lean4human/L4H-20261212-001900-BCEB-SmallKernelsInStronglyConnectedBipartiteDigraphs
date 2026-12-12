@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint three is included. Any real allowance can be raised to a nonnegative integer without invalidating an upper bound.",
+      "clause": "radius-and-uniform-constant",
+      "conclusion": "For each chosen radius the same allowance must support a kernel in every admissible graph, with the kernel chosen separately for each graph.",
+      "definitions": "The finite type represents the vertex set, the digraph represents ordered adjacency, and the allowance measures an additive size term.",
+      "dependencies": "This clause follows the explanatory sentence before Question One dot Four, which makes the additive term depend solely on the radius.",
+      "hypotheses": "The radius is an integer at least three. The graph hypotheses following the header restrict the finite digraphs to the strongly connected bipartite case.",
+      "nonvacuity": "At radius three or greater, the admissible graph quantifier includes the two-vertex bidirected graph as a concrete member of the class.",
+      "quantifiers": "Choose an arbitrary radius first, then a single nonnegative integer allowance for that radius, and then quantify over all finite digraphs.",
+      "scope_and_credit": "S. Spiro supplied the parent question. Penev, Stein and Trujillo-Negrete posed the bipartite restriction in their introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph convention permits both directions across a pair of distinct vertices. A zero-length path uses no arc and is compatible with looplessness.",
+      "clause": "arc-conventions",
+      "conclusion": "All paths and the independence test use the arcs of the same original digraph, with reverse arcs available whenever the digraph contains them.",
+      "definitions": "An arc is an ordered adjacency. The quiver uses the lifted adjacency proposition as its edge type, allowing independently true reverse adjacency.",
+      "dependencies": "The convention follows the preliminaries on page four. The target defines the quiver directly from Mathlib directed adjacency.",
+      "hypotheses": "The looplessness predicate excludes every diagonal pair. The propositional adjacency relation represents at most one arc in each direction.",
+      "nonvacuity": "Two vertices with opposite arcs satisfy the directed graph convention, including the absence of loops and the uniqueness of each ordered arc.",
+      "quantifiers": "Adjacency is a proposition for each ordered vertex pair. The looplessness condition ranges over every vertex of each chosen graph.",
+      "scope_and_credit": "The formal graph model follows the definition used by Penev, Stein and Trujillo-Negrete, including their allowance for opposite arcs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-length path supplies the same-vertex pairs. For distinct endpoints any repeated segment of a walk can be removed to obtain a simple path.",
+      "clause": "strong-connectivity-and-bipartiteness",
+      "conclusion": "The conclusion about a small kernel is required for graphs satisfying both hypotheses simultaneously, together with the prescribed arc conventions.",
+      "definitions": "A Boolean coloring with distinct endpoint colors gives the two classes of the underlying simple graph. Distinct path vertices express an ordinary directed path.",
+      "dependencies": "Page four defines bipartiteness on the underlying simple graph and strong connectivity using directed paths for all ordered vertex pairs.",
+      "hypotheses": "The coloring applies to all directed arcs, and the path runs from the first vertex to the second in the adjacency quiver.",
+      "nonvacuity": "The digraph on two vertices with both arcs satisfies both hypotheses by its two colors and its single-arc paths between distinct vertices.",
+      "quantifiers": "For each admissible digraph one coloring must work for every arc. For every ordered vertex pair there must be a directed path.",
+      "scope_and_credit": "The primary authors explicitly add bipartiteness to the strong connectivity of Question One dot Four on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A selected vertex reaches itself by the zero-length path. For the empty graph the empty set gives the required vacuous coverage.",
+      "clause": "independence-and-outward-reach",
+      "conclusion": "The same finite set is independent and reaches every vertex along a directed path from a set member within the given radius.",
+      "definitions": "Independence forbids every directed arc between members of the set. Outward coverage uses a path whose vertices are distinct and whose length counts arcs.",
+      "dependencies": "Page one defines the kernel of the chosen radius. The path representation and its length come from the Mathlib adjacency quiver.",
+      "hypotheses": "The coverage and independence conditions refer throughout to the original digraph on the chosen finite vertex type.",
+      "nonvacuity": "A singleton set in the bidirected two-vertex graph reaches its own vertex immediately and the other by one arc.",
+      "quantifiers": "For each graph there is a finite vertex set. Each graph vertex can choose a member of this set and a bounded directed path from that member.",
+      "scope_and_credit": "The outward direction is the definition adopted by the source authors for the bipartite question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same scaling includes equality. For a singleton the size inequality can be met by an allowance of one, uniformly in the radius.",
+      "clause": "kernel-size-bound",
+      "conclusion": "Multiplying the manuscript bound by one more than the radius gives exactly the Lean cardinality inequality without division.",
+      "definitions": "The finite set cardinality counts kernel vertices and the finite type cardinality counts all graph vertices.",
+      "dependencies": "The coefficient is the one in Question One dot Four on page two. The equivalence uses positive multiplication and basic cardinality arithmetic.",
+      "hypotheses": "The radius lower bound makes the denominator strictly positive, so scaling the size bound preserves the direction of the inequality.",
+      "nonvacuity": "In the two-vertex example a one-vertex kernel meets the stated bound with allowance one, so the size test applies to genuine admissible graphs.",
+      "quantifiers": "The cardinality inequality applies to the kernel chosen for each graph. Its additive term comes from the allowance fixed before the graph.",
+      "scope_and_credit": "The odd-radius theorem gives this coefficient with allowance one. The bipartite question keeps the coefficient and allows a radius-dependent allowance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "569181d2aa84595f6cdb2463dc8f8749be2a3d28aad3460aad9ff2fc47376ef4",
+  "repository": "lean4human/L4H-20261212-001900-BCEB-SmallKernelsInStronglyConnectedBipartiteDigraphs",
+  "reviewer_operation": "site-review-DOV7QqgTtwyj3AyT0mBSVrKwuVSqUedNqKwHdu8-l24",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses anchor the complete frozen question in the manuscript and Lean text. They cover the integer radius and uniform allowance, the finite digraph conventions, strong connectivity and bipartiteness, independence and outward coverage, and the scaled size inequality. The paper asks this restriction explicitly after Question One dot Five. Its odd-radius theorem and the separate even-radius question following that theorem have the distinct scopes recorded in the review.",
+  "source_digest": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a",
+  "target_id": "proposition"
+}

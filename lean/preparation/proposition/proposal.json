@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $q \\ge 3$, is there a nonnegative integer $C_q$ depending only on $q$ such that every finite strongly connected bipartite digraph $D$",
+      "id": "radius-and-uniform-constant",
+      "lean_fragment": "  ∀ q : ℕ, 3 ≤ q →\n    ∃ C : ℕ,\n      ∀ (V : Type) [Fintype V] (D : Digraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digraph has no loops and at most one arc per ordered pair of vertices. Opposite arcs may coexist.",
+      "id": "arc-conventions",
+      "lean_fragment": "        letI : Quiver.{0} V := ⟨fun a b => PLift (D.Adj a b)⟩\n        (∀ v, ¬ D.Adj v v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Strong connectivity means that each ordered pair of vertices is joined by a directed path from the first vertex to the second. Bipartiteness refers to the underlying undirected graph.",
+      "id": "strong-connectivity-and-bipartiteness",
+      "lean_fragment": "        (∃ color : V → Bool, ∀ a b, D.Adj a b → color a ≠ color b) →\n        (∀ a b : V, ∃ p : Quiver.Path a b, p.vertices.Nodup) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $q$-kernel of $D$ is a vertex set $Q \\subseteq V(D)$ with no arc between its members such that each vertex can be reached from some member of $Q$ along a directed path of length at most $q$. Path length counts arcs and may be zero.",
+      "id": "independence-and-outward-reach",
+      "lean_fragment": "        ∃ Q : Finset V,\n          (∀ a b, a ∈ Q → b ∈ Q → ¬ D.Adj a b) ∧\n          (∀ v : V, ∃ a ∈ Q, ∃ p : Quiver.Path a v, p.vertices.Nodup ∧ p.length ≤ q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|Q| \\le \\frac{|V(D)|}{q+1} + C_q.\n$$",
+      "id": "kernel-size-bound",
+      "lean_fragment": "          (q + 1) * Q.card ≤ Fintype.card V + (q + 1) * C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6543e45271733ef245fe9ee63c195f9a6061f4b",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the published bipartite question as a proposition about finite digraphs. It states the direction of reachability and puts the uniform allowance before the choice of graph.",
+      "credit": "Irena Penev, Maya Stein and Ana Trujillo-Negrete asked the bipartite question and proved the odd-radius bound in their August 2026 preprint. They credit S. Spiro with the parent question for strongly connected digraphs.",
+      "motivation": "The odd-radius theorem gives a bound with additive allowance one. The question asks whether the same leading coefficient works at every radius starting at three when the allowance may depend on the radius alone.",
+      "statement": "For every integer $q \\ge 3$, is there a nonnegative integer $C_q$ depending only on $q$ such that every finite strongly connected bipartite digraph $D$ has a $q$-kernel $Q$ with the following size bound?\n\n$$\n|Q| \\le \\frac{|V(D)|}{q+1} + C_q.\n$$",
+      "title": "Small kernels of prescribed radius in strongly connected bipartite digraphs"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限有向图表述论文的二部子问，明确从核内顶点出发的可达方向，并把统一加数的选择置于有向图的全称量词之前。",
+      "credit": "Irena Penev、Maya Stein 和 Ana Trujillo-Negrete 在二〇二六年八月的预印本中提出二部子问，并证明奇数半径的上界。他们将强连通有向图上的父问归于 S. Spiro。",
+      "motivation": "奇数半径定理给出了加数为一的上界。本题问从三起的各个整数半径能否保留同样的主项系数，同时允许加数只依赖于半径。",
+      "statement": "是否对每个整数 $q \\ge 3$ 都存在只依赖于 $q$ 的非负整数 $C_q$，使得每个有限强连通二部有向图 $D$ 都有一个 $q$-核 $Q$ 满足下列大小上界？\n\n$$\n|Q| \\le \\frac{|V(D)|}{q+1} + C_q.\n$$",
+      "title": "强连通二部有向图中给定半径的小核"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001900-BCEB-SmallKernelsInStronglyConnectedBipartiteDigraphs",
+  "review_scope": {
+    "boundary_cases": "The empty graph uses the empty kernel. A singleton uses its vertex and a zero-length path and satisfies the bound with an allowance of at least one. Any proposed uniform allowance can be increased to one if needed.",
+    "correspondence": {
+      "conclusion": "Each admissible graph must have an independent outward cover within the radius. The size bound divides the vertex count by one more than the radius and adds the chosen constant.",
+      "correspondence": "The Boolean coloring encodes bipartiteness of the underlying simple graph. The adjacency quiver and distinct path vertices encode directed paths. Multiplying by one more than the radius gives the Lean cardinality inequality.",
+      "definitions": "The introduction defines a kernel of the chosen radius by independence and outward reach within that many arcs. The preliminaries give the arc conventions, the underlying graph and strong connectivity.",
+      "hypotheses": "The graph is finite, loopless, strongly connected and bipartite. The radius is an integer at least three, and the allowed additive constant can depend only on the chosen radius.",
+      "reviewer": "site-review-DOV7QqgTtwyj3AyT0mBSVrKwuVSqUedNqKwHdu8-l24",
+      "scope": "The frozen proposition preserves the full radius range of the bipartite restriction. The paper supplies the odd-radius case in Theorem One dot Six. The question about extending that theorem to even radii with allowance one has different graph hypotheses.",
+      "source_statement": "The introduction on page two of the first arXiv version asks whether Question One dot Four has a positive answer for bipartite digraphs. The abstract identifies the even-radius case as open."
+    },
+    "dependencies": "The target uses Mathlib digraph adjacency, quiver paths and finite cardinality. The source correspondence uses the definitions on pages one and four and the question on page two. The odd-radius theorem gives partial mathematical coverage.",
+    "domains": "A finite vertex set can be relabeled by a finite type in the target universe. Radii at least three are natural numbers. A bounded real allowance can be increased to a nonnegative integer throughout the graph class.",
+    "nonvacuity": "The two-vertex digraph with both opposite arcs is loopless, strongly connected and bipartite. A single vertex is an independent cover of that graph at every radius in the question.",
+    "preparer": "site-publication-c6543e45271733ef245fe9ee63c195f9a6061f4b",
+    "reviewer": "site-review-DOV7QqgTtwyj3AyT0mBSVrKwuVSqUedNqKwHdu8-l24",
+    "source_sha256": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a",
+    "target_digest": "b62082751b0da93f94cf34458d00f27e1f46d794925abced710b88bc97fd0271"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Irena Penev",
+      "Maya Stein",
+      "Ana Trujillo-Negrete"
+    ],
+    "locator": "Introduction, page two, the paragraph after the remark on Question One dot Five asking about the bipartite case of Question One dot Four. The abstract records the even-radius case as open.",
+    "path": "README.md",
+    "prior_credit": "Spiro posed the parent question for strongly connected digraphs. Penev, Stein and Trujillo-Negrete asked about the bipartite restriction and proved the bound with additive constant one for odd radii.",
+    "revision": "c6543e45271733ef245fe9ee63c195f9a6061f4b",
+    "sha256": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a"
+  },
+  "source_digest": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a",
+  "sources": {
+    "README.md": {
+      "sha256": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Basic\nimport Mathlib.Combinatorics.Quiver.Path.Vertices\nimport Mathlib.Data.Fintype.Card\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 ≤ q →\n    ∃ C : ℕ,\n      ∀ (V : Type) [Fintype V] (D : Digraph V),\n        letI : Quiver.{0} V := ⟨fun a b => PLift (D.Adj a b)⟩\n        (∀ v, ¬ D.Adj v v) →\n        (∃ color : V → Bool, ∀ a b, D.Adj a b → color a ≠ color b) →\n        (∀ a b : V, ∃ p : Quiver.Path a b, p.vertices.Nodup) →\n        ∃ Q : Finset V,\n          (∀ a b, a ∈ Q → b ∈ Q → ¬ D.Adj a b) ∧\n          (∀ v : V, ∃ a ∈ Q, ∃ p : Quiver.Path a v, p.vertices.Nodup ∧ p.length ≤ q) ∧\n          (q + 1) * Q.card ≤ Fintype.card V + (q + 1) * C\n",
+    "state": "preparing",
+    "target_digest": "b62082751b0da93f94cf34458d00f27e1f46d794925abced710b88bc97fd0271"
+  },
+  "target_id": "proposition"
+}
