@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001900-BCEB-SmallKernelsInStronglyConnectedBipartiteDigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $q \\ge 3$, is there a nonnegative integer $C_q$ depending only on $q$ such that every finite strongly connected bipartite digraph $D$ has a $q$-kernel $Q$ with the following size bound?\n\n$$\n|Q| \\le \\frac{|V(D)|}{q+1} + C_q.\n$$",
+          "title": "Small kernels of prescribed radius in strongly connected bipartite digraphs",
+          "value": "The question asks whether the leading coefficient from the odd-radius theorem extends to every radius in strongly connected bipartite digraphs, with an additive allowance depending only on the radius."
+        },
+        "zh": {
+          "statement": "是否对每个整数 $q \\ge 3$ 都存在只依赖于 $q$ 的非负整数 $C_q$，使得每个有限强连通二部有向图 $D$ 都有一个 $q$-核 $Q$ 满足下列大小上界？\n\n$$\n|Q| \\le \\frac{|V(D)|}{q+1} + C_q.\n$$",
+          "title": "强连通二部有向图中给定半径的小核",
+          "value": "本题考察奇数半径定理给出的主项系数能否推广到强连通二部有向图的所有所问半径，并使加数仅依赖半径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Irena Penev",
+          "Maya Stein",
+          "Ana Trujillo-Negrete"
+        ],
+        "locator": "Introduction, page two, the paragraph after the remark on Question One dot Five asking about the bipartite case of Question One dot Four. The abstract records the even-radius case as open.",
+        "path": "README.md",
+        "prior_credit": "Spiro posed the parent question for strongly connected digraphs. Penev, Stein and Trujillo-Negrete asked about the bipartite restriction and proved the bound with additive constant one for odd radii.",
+        "revision": "c6543e45271733ef245fe9ee63c195f9a6061f4b",
+        "sha256": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a"
+      },
+      "state": "preparing",
+      "target_digest": "b62082751b0da93f94cf34458d00f27e1f46d794925abced710b88bc97fd0271"
+    }
+  }
 }
