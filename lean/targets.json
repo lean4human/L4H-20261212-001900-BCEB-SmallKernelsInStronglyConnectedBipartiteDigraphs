@@ -24,6 +24,30 @@
           "value": "本题考察奇数半径定理给出的主项系数能否推广到强连通二部有向图的所有所问半径，并使加数仅依赖半径。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph uses the empty kernel. A singleton uses its vertex and a zero-length path and satisfies the bound with an allowance of at least one. Any proposed uniform allowance can be increased to one if needed.",
+        "correspondence": {
+          "conclusion": "Each admissible graph must have an independent outward cover within the radius. The size bound divides the vertex count by one more than the radius and adds the chosen constant.",
+          "correspondence": "The Boolean coloring encodes bipartiteness of the underlying simple graph. The adjacency quiver and distinct path vertices encode directed paths. Multiplying by one more than the radius gives the Lean cardinality inequality.",
+          "definitions": "The introduction defines a kernel of the chosen radius by independence and outward reach within that many arcs. The preliminaries give the arc conventions, the underlying graph and strong connectivity.",
+          "hypotheses": "The graph is finite, loopless, strongly connected and bipartite. The radius is an integer at least three, and the allowed additive constant can depend only on the chosen radius.",
+          "reviewer": "site-review-DOV7QqgTtwyj3AyT0mBSVrKwuVSqUedNqKwHdu8-l24",
+          "scope": "The frozen proposition preserves the full radius range of the bipartite restriction. The paper supplies the odd-radius case in Theorem One dot Six. The question about extending that theorem to even radii with allowance one has different graph hypotheses.",
+          "source_statement": "The introduction on page two of the first arXiv version asks whether Question One dot Four has a positive answer for bipartite digraphs. The abstract identifies the even-radius case as open."
+        },
+        "dependencies": "The target uses Mathlib digraph adjacency, quiver paths and finite cardinality. The source correspondence uses the definitions on pages one and four and the question on page two. The odd-radius theorem gives partial mathematical coverage.",
+        "domains": "A finite vertex set can be relabeled by a finite type in the target universe. Radii at least three are natural numbers. A bounded real allowance can be increased to a nonnegative integer throughout the graph class.",
+        "evidence": {
+          "audit_sha256": "f03f884d4a035e73b12e547d99e8a617a7a4752801890e521eb351218735dbec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "569181d2aa84595f6cdb2463dc8f8749be2a3d28aad3460aad9ff2fc47376ef4"
+        },
+        "nonvacuity": "The two-vertex digraph with both opposite arcs is loopless, strongly connected and bipartite. A single vertex is an independent cover of that graph at every radius in the question.",
+        "preparer": "site-publication-c6543e45271733ef245fe9ee63c195f9a6061f4b",
+        "reviewer": "site-review-DOV7QqgTtwyj3AyT0mBSVrKwuVSqUedNqKwHdu8-l24",
+        "source_sha256": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a",
+        "target_digest": "b62082751b0da93f94cf34458d00f27e1f46d794925abced710b88bc97fd0271"
+      },
       "source": {
         "authors": [
           "Irena Penev",
@@ -36,7 +60,7 @@
         "revision": "c6543e45271733ef245fe9ee63c195f9a6061f4b",
         "sha256": "7f3c5840bdce9787152713b2bd768e01043fc4d0b3ad4975ebf422f29e479d4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b62082751b0da93f94cf34458d00f27e1f46d794925abced710b88bc97fd0271"
     }
   }
